@@ -6,6 +6,18 @@ Check the notes here: https://pagefy.io/system-design/system-design-interview-by
 
 **Note:** These notes are a work in progress. 
 
+## Read the notes in your browser
+
+Install the dependencies and start the local reader:
+
+```sh
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. Use the chapter search to find a topic, or the
+previous/next links at the end of each chapter to move through the notes.
+
 
  * [Chapter 1 - Scale From Zero To Millions Of Users](./01.%20Scaling/)
  * [Chapter 2 - Back-of-the-envelope Estimation](./02.%20Back%20Of%20the%20Envelope%20Estimation/)
