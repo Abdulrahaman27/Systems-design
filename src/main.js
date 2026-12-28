@@ -32,6 +32,27 @@ const notes = Object.entries(markdownFiles)
 const notesByPath = new Map(notes.map((note) => [note.path, note]));
 const app = document.querySelector('#app');
 
+const savedTheme = localStorage.getItem('system-design-theme');
+const initialTheme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem('system-design-theme', theme);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute(
+    'content',
+    theme === 'dark' ? '#171c1a' : '#f6f7f8',
+  );
+
+  const toggle = document.querySelector('#theme-toggle');
+  if (toggle) {
+    const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    toggle.setAttribute('aria-label', label);
+    toggle.setAttribute('title', label);
+  }
+}
+
+setTheme(initialTheme);
+
 if (notes.length === 0) {
   throw new Error('No Markdown notes were found in the repository.');
 }
@@ -62,10 +83,16 @@ app.innerHTML = `
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
         </button>
         <div class="breadcrumbs"><span>Library</span><span class="crumb-divider">/</span><strong id="current-crumb">Overview</strong></div>
-        <a class="topbar-link" href="https://github.com/liquidslr/system-design-notes" target="_blank" rel="noreferrer">
-          <span>Source notes</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"></path><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"></path></svg>
-        </a>
+        <div class="topbar-actions">
+          <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 14.2A8.5 8.5 0 0 1 9.8 3.9 8.5 8.5 0 1 0 20.1 14.2Z"></path></svg>
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          </button>
+          <a class="topbar-link" href="https://github.com/liquidslr/system-design-notes" target="_blank" rel="noreferrer">
+            <span>Source notes</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"></path><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"></path></svg>
+          </a>
+        </div>
       </header>
       <div class="reading-layout">
         <article class="article" id="article"></article>
@@ -242,6 +269,10 @@ function render() {
 
 search.addEventListener('input', () => renderChapterList(getNoteFromLocation().path, search.value));
 window.addEventListener('hashchange', render);
+document.querySelector('#theme-toggle').addEventListener('click', () => {
+  setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+});
+setTheme(initialTheme);
 document.querySelector('#menu-button').addEventListener('click', () => {
   sidebar.classList.add('open');
   backdrop.classList.add('visible');
