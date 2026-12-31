@@ -2,6 +2,28 @@ import DOMPurify from 'dompurify';
 import MarkdownIt from 'markdown-it';
 import './style.css';
 
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL })
+      .then(() => navigator.serviceWorker.ready)
+      .then((registration) => {
+        const worker = registration.active;
+        if (!worker) return;
+
+        const loadedUrls = performance
+          .getEntriesByType('resource')
+          .map((entry) => entry.name)
+          .filter((url) => new URL(url).origin === location.origin);
+        loadedUrls.push(location.href.split('#')[0]);
+        worker.postMessage({ type: 'CACHE_URLS', urls: loadedUrls });
+      })
+      .catch((error) => {
+        console.error('Unable to set up offline app caching.', error);
+      });
+  });
+}
+
 const markdownFiles = import.meta.glob('/**/*.md', {
   eager: true,
   query: '?raw',

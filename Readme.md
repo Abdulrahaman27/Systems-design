@@ -18,6 +18,21 @@ npm run dev
 Open the local URL printed by Vite. Use the chapter search to find a topic, or the
 previous/next links at the end of each chapter to move through the notes.
 
+## Use on your phone, including offline
+
+Build and deploy the site to an HTTPS host. Open it on your phone while online,
+then use your browser's **Add to Home Screen** option. The app caches its pages
+and assets when opened, including the bundled notes, so let it finish loading once
+while online before going offline. The local Vite development server does not
+enable offline caching.
+
+### Publish with GitHub Pages
+
+The included GitHub Actions workflow builds and deploys the site whenever changes
+are pushed to `main`. In the repository's **Settings → Pages**, set the build and
+deployment source to **GitHub Actions**. The project site will then be available
+at `https://abdulrahaman27.github.io/Systems-design/`.
+
 
  * [Chapter 1 - Scale From Zero To Millions Of Users](./01.%20Scaling/)
  * [Chapter 2 - Back-of-the-envelope Estimation](./02.%20Back%20Of%20the%20Envelope%20Estimation/)
